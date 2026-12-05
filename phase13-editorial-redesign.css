@@ -176,6 +176,7 @@ body:not(.editorial-ready) .reveal{opacity:1;transform:none}
 .price-topline{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
 .price-topline>span{font-size:.76rem;font-weight:800;letter-spacing:.15em}
 .price-topline strong{font-family:var(--display);font-size:clamp(2.5rem,4vw,4.7rem);line-height:.9;text-align:right}
+.price-annual{margin:10px 0 0;text-align:right;font-size:.95rem;opacity:.78}
 .price-topline small{font-family:var(--body);font-size:.75rem;font-weight:600;color:#9ba7b3;white-space:nowrap}
 .price-column>p{max-width:560px;color:#aeb8c3;line-height:1.75}
 .price-column ul{list-style:none;margin:28px 0 32px;padding:0;border-top:1px solid var(--line-dark)}

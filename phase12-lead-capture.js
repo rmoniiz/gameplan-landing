@@ -37,8 +37,8 @@
   const checklistUrl = isEnglish ? 'game-model-checklist.html' : 'checklist-modelo-de-jogo.html';
   const privacyUrl = isEnglish ? 'privacy-en.html' : 'privacy.html';
   const trialUrl = isEnglish
-    ? 'https://gameplan-app-zeta.vercel.app/signup?trial=7&lang=en'
-    : 'https://gameplan-app-zeta.vercel.app/signup?trial=7&lang=pt-BR';
+    ? 'https://gameplan-app-zeta.vercel.app/signup?trial=30&lang=en'
+    : 'https://gameplan-app-zeta.vercel.app/signup?trial=30&lang=pt-BR';
 
   const copy = isEnglish ? {
     eyebrow: 'Free coaching resource',
@@ -66,7 +66,7 @@
     successTitle: 'Checklist unlocked',
     successText: 'Your request was recorded. Open the checklist below in your browser, then print or save it as a PDF. It is not sent by email.',
     open: 'Open checklist',
-    trial: 'Try GamePlan free for 7 days',
+    trial: 'Try GamePlan free for 30 days',
     consentError: 'Please confirm the consent required to request the checklist.',
     requestError: 'We could not process your request. Please review the fields and try again.',
     note: 'After your request is accepted, open the checklist here and save or print it. No email is sent. Analytics is optional.',
@@ -96,7 +96,7 @@
     successTitle: 'Checklist liberado',
     successText: 'Sua solicitação foi registrada. Abra o checklist abaixo e imprima ou salve em PDF. Ele não é enviado por e-mail.',
     open: 'Abrir checklist',
-    trial: 'Testar o GamePlan por 7 dias',
+    trial: 'Testar o GamePlan por 30 dias',
     consentError: 'Confirme o consentimento necessário para solicitar o checklist.',
     requestError: 'Não foi possível processar sua solicitação. Revise os campos e tente novamente.',
     note: 'Após a solicitação aceita, abra o checklist aqui e salve ou imprima. Não há envio por e-mail. Analytics é opcional.',

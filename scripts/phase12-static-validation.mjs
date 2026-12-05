@@ -33,7 +33,7 @@ for (const [language, html] of [['pt-BR', files.pt], ['en', files.en]]) {
   check(`${language} excludes legacy visual runtimes`, !/landing-final-polish\.js|landing-latest-connection\.js|phase13-landing-refinement\.js/.test(html));
   check(`${language} preserves privacy link`, /href="privacy(?:-en)?\.html"/.test(html));
   check(`${language} preserves terms link`, /href="terms(?:-en)?\.html"/.test(html));
-  check(`${language} preserves signup`, html.includes('/signup?trial=7&lang='));
+  check(`${language} preserves signup`, html.includes('/signup?trial=30&lang='));
   check(`${language} preserves login`, html.includes('/login?lang='));
   check(`${language} preserves WhatsApp`, html.includes('wa.me/'));
 }

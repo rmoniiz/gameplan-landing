@@ -69,7 +69,7 @@ const validatePage = ({ label, html, language, privacy, terms, heroLines, demoVi
   check(`${label}: hreflang EN preserved`, html.includes('hreflang="en"'));
   check(`${label}: Starter price preserved`, html.includes('€9.99'));
   check(`${label}: Pro price preserved`, html.includes('€19.99'));
-  check(`${label}: 7-day trial preserved`, html.includes('signup?trial=7&lang='));
+  check(`${label}: 30-day trial preserved`, html.includes('signup?trial=30&lang='));
   check(`${label}: login preserved`, html.includes('/login?lang='));
   check(`${label}: social links preserved`, ['instagram.com/the.gameplan.app', 'facebook.com/profile.php', 'linkedin.com/company/146358073', 'x.com/gameplantheapp'].every((value) => html.includes(value)));
 

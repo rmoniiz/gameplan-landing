@@ -1,0 +1,566 @@
+{
+  "generatedAt": "2026-12-06T00:25:23.729Z",
+  "checks": [
+    {
+      "name": "pt-BR Phase 12 stylesheet once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR Phase 12 script once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR editorial stylesheet once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR editorial runtime once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #process",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #product",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #demo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #pricing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #about",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves #feedback",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR removed old card/connection architecture",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR excludes legacy visual runtimes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves privacy link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves terms link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves signup",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves login",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR preserves WhatsApp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en Phase 12 stylesheet once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en Phase 12 script once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en editorial stylesheet once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en editorial runtime once",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #process",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #product",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #demo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #pricing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #about",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves #feedback",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en removed old card/connection architecture",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en excludes legacy visual runtimes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves privacy link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves terms link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves signup",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves login",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en preserves WhatsApp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist language",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist noindex",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist has 10 items",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist has 10 practical prompts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist supports print",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist has a three-question reflection worksheet",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "pt-BR checklist declares notes are not sent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist language",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist noindex",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist has 10 items",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist has 10 practical prompts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist supports print",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist has a three-question reflection worksheet",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "en checklist declares notes are not sent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture has no literal Supabase endpoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture defaults to explicit runtime gate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture has explicit Preview allowlist",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture keeps original audited Preview hostname",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture includes actual production-readiness Preview alias",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture excludes guessed production-readiness hostname",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture requires exact Preview hostname membership",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture points Preview only at audited Rehearsal project ref",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture has exact production hostname",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture points production only at primary project ref",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture unknown hosts stay disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture has a 10-second timeout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture sanitizes campaign controls",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture never sends analytics without granted consent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "capture has no service key markers",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_magnet_viewed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_capture_started",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_capture_submitted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_capture_succeeded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_capture_failed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_magnet_opened",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "event contract landing_lead_magnet_trial_clicked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PT-BR privacy disclosure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English privacy disclosure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PT-BR privacy states 12-month lead retention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English privacy states 12-month lead retention",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lead capture reduced-motion styles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lead capture mobile breakpoint styles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "successful lead capture genuinely hides form despite grid display",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "successful lead capture clears button busy state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "unconfigured Vercel Preview simulates interaction but not persistence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview identifies simulation through consent and confirmation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview demonstration never activates on Production",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Preview removes redundant notes without hiding consent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "checklist worksheet stays printable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lead capture accurately states no automatic email",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "lead capture print styles",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "ffmpeg-static is pinned",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Playwright is pinned",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Axe is pinned",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Rehearsal smoke command exists",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS includes dark and paper canvases",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS includes reduced-motion support",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS includes responsive mobile breakpoint",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS contains no gradients",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS contains no decorative blur",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS contains no backdrop filter",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial CSS preserves product module list",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "both languages omit the old exercise screenshot",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "both languages preserve founder credentials without dated note",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial runtime moves its CSS to final precedence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial runtime announces ready state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial runtime observes coaching flow",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editorial runtime respects reduced motion",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PT-BR canonical is /index.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English canonical is /en.html",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English OG URL agrees with canonical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PT-BR alternate languages match routed URLs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English alternate languages match routed URLs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sitemap has exactly EN and PT-BR canonical pages",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sitemap EN and PT-BR hreflang are reciprocal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Sitemap excludes redirect-only root",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English entrypoint redirects to canonical EN",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "English entrypoint has no conflicting rewrite",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "failures": []
+}

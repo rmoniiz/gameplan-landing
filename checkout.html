@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Assinatura GamePlan</title>
+  <meta name="theme-color" content="#050b22" />
+  <style>
+    :root { color-scheme: dark; --bg:#050b22; --text:#f6f4ee; --muted:#a7b1bd; --line:rgba(246,244,238,.18); --link:#7FA0FF; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font:16px/1.5 Inter, Arial, sans-serif; }
+    main { flex:1; display:flex; align-items:center; justify-content:center; padding:32px 20px; }
+    .box { max-width:520px; width:100%; }
+    .brand { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
+    .brand img { width:36px; height:36px; }
+    .brand strong { font-weight:600; }
+    h1 { font:600 32px/1.15 "Barlow Condensed", Arial, sans-serif; margin:0 0 12px; }
+    p { margin:0 0 16px; color:var(--muted); max-width:68ch; }
+    a { color:var(--link); }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--link); outline-offset:2px; border-radius:2px; }
+    .back { display:inline-block; margin-top:8px; }
+    footer { border-top:1px solid var(--line); padding:16px 20px; display:flex; flex-wrap:wrap; gap:16px; font-size:14px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="box">
+      <div class="brand"><img src="assets/images/gameplan-logo.png" alt="" /><strong>GamePlan</strong></div>
+      <h1 id="title">Assinatura GamePlan</h1>
+      <p id="status" role="status" aria-live="polite">Abrindo o pagamento seguro…</p>
+      <a id="back" class="back" href="https://gameplan-app-zeta.vercel.app/" hidden>Voltar ao GamePlan</a>
+    </div>
+  </main>
+  <footer>
+    <span>Pagamento processado pela Paddle.com (Merchant of Record).</span>
+    <a id="l-terms" href="terms.html">Termos</a>
+    <a id="l-privacy" href="privacy.html">Privacidade</a>
+    <a id="l-refund" href="refund.html">Reembolso</a>
+  </footer>
+  <script src="paddle-config.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var lang = (params.get('lang') || navigator.language || 'pt').toLowerCase();
+      var pt = lang.indexOf('pt') === 0;
+      var APP_HOSTS = ['gameplan-app-zeta.vercel.app', 'localhost', '127.0.0.1'];
+      var t = function (ptText, enText) { return pt ? ptText : enText; };
+
+      document.documentElement.lang = pt ? 'pt-BR' : 'en';
+      document.getElementById('title').textContent = t('Assinatura GamePlan', 'GamePlan subscription');
+      document.getElementById('l-terms').textContent = t('Termos', 'Terms');
+      document.getElementById('l-privacy').textContent = t('Privacidade', 'Privacy');
+      document.getElementById('l-refund').textContent = t('Reembolso', 'Refunds');
+      if (!pt) {
+        document.getElementById('l-terms').href = 'terms-en.html';
+        document.getElementById('l-privacy').href = 'privacy-en.html';
+        document.getElementById('l-refund').href = 'refund-en.html';
+      }
+
+      // Só volta para o próprio app (evita redirecionar para sites de terceiros).
+      function safeAppUrl(value) {
+        try {
+          var url = new URL(value);
+          var ok = APP_HOSTS.indexOf(url.hostname) !== -1 && (url.protocol === 'https:' || url.hostname === 'localhost' || url.hostname === '127.0.0.1');
+          return ok ? url.toString() : null;
+        } catch (e) { return null; }
+      }
+
+      var successUrl = safeAppUrl(params.get('success_url') || '') || 'https://gameplan-app-zeta.vercel.app/';
+      var cancelUrl = safeAppUrl(params.get('cancel_url') || '') || 'https://gameplan-app-zeta.vercel.app/';
+      var transactionId = params.get('_ptxn') || params.get('txn') || '';
+      var status = document.getElementById('status');
+      var back = document.getElementById('back');
+      back.href = cancelUrl;
+      back.textContent = t('Voltar ao GamePlan', 'Back to GamePlan');
+
+      function fail(ptText, enText) {
+        status.textContent = t(ptText, enText);
+        back.hidden = false;
+      }
+
+      var token = (window.GAMEPLAN_PADDLE && window.GAMEPLAN_PADDLE.clientToken) || '';
+      if (!token) return fail('O pagamento ainda não está disponível. Nenhuma cobrança foi feita.', 'Payments are not available yet. You have not been charged.');
+      if (!transactionId) return fail('Não encontramos o seu pedido. Volte ao GamePlan e escolha o plano de novo.', 'We could not find your order. Go back to GamePlan and choose your plan again.');
+
+      var script = document.createElement('script');
+      script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+      script.onerror = function () { fail('Não foi possível abrir o pagamento. Nenhuma cobrança foi feita.', 'Could not open the payment. You have not been charged.'); };
+      script.onload = function () {
+        var completed = false;
+        if (token.indexOf('test_') === 0) window.Paddle.Environment.set('sandbox');
+        window.Paddle.Initialize({
+          token: token,
+          checkout: { settings: { displayMode: 'overlay', theme: 'dark', locale: pt ? 'pt' : 'en' } },
+          eventCallback: function (event) {
+            if (event.name === 'checkout.completed') {
+              completed = true;
+              status.textContent = t('Pagamento confirmado. Voltando ao GamePlan…', 'Payment confirmed. Returning to GamePlan…');
+              setTimeout(function () { window.location.assign(successUrl); }, 1500);
+            }
+            if (event.name === 'checkout.closed' && !completed) window.location.assign(cancelUrl);
+          }
+        });
+        // Com _ptxn na URL o Paddle.js já abre o checkout sozinho; com ?txn= abrimos aqui.
+        if (!params.get('_ptxn')) window.Paddle.Checkout.open({ transactionId: transactionId });
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

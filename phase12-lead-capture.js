@@ -29,12 +29,16 @@
     endpoint: typeof runtimeConfig.endpoint === 'string' ? runtimeConfig.endpoint.trim() : '',
   });
   const hasLiveAdapter = captureConfig.enabled && /^https:\/\/[^\s]+$/.test(captureConfig.endpoint);
-  const canSubmit = hasLiveAdapter || typeof testAdapter === 'function';
+  // Preview demos are interactive but must never create leads or mimic a live Production integration.
+  const hostname = window.location.hostname;
+  const isPreviewSimulation = !hasLiveAdapter && typeof testAdapter !== 'function' && !isProductionHost
+    && (hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.vercel.app'));
+  const canSubmit = hasLiveAdapter || typeof testAdapter === 'function' || isPreviewSimulation;
   const checklistUrl = isEnglish ? 'game-model-checklist.html' : 'checklist-modelo-de-jogo.html';
   const privacyUrl = isEnglish ? 'privacy-en.html' : 'privacy.html';
   const trialUrl = isEnglish
-    ? 'https://gameplan-app-zeta.vercel.app/signup?trial=7&lang=en'
-    : 'https://gameplan-app-zeta.vercel.app/signup?trial=7&lang=pt-BR';
+    ? 'https://gameplan-app-zeta.vercel.app/signup?trial=30&lang=en'
+    : 'https://gameplan-app-zeta.vercel.app/signup?trial=30&lang=pt-BR';
 
   const copy = isEnglish ? {
     eyebrow: 'Free coaching resource',
@@ -49,14 +53,23 @@
     privacy: 'Privacy Policy',
     submit: 'Get the free checklist',
     submitting: 'Unlocking checklist…',
-    unavailable: 'Secure checklist delivery is still being validated. No details have been sent.',
+    unavailable: 'This Preview does not collect leads. Use the production website to request the checklist.',
+    previewTitle: 'Review the checklist',
+    previewEyebrow: 'Preview only',
+    previewText: 'Lead registration is disabled here. You can view the checklist without entering personal details. No request will be recorded.',
+    previewOpen: 'View sample checklist',
+    demoConsent: 'I understand this is a demonstration and no personal details will be sent or recorded.',
+    demoSubmit: 'Test checklist access',
+    demoSubmitting: 'Preparing demo…',
+    demoSuccessTitle: 'Demo: checklist ready',
+    demoSuccessText: 'The form flow worked in demonstration mode. No lead was registered. Open the checklist below.',
     successTitle: 'Checklist unlocked',
-    successText: 'Your request was recorded. No GamePlan account was created.',
+    successText: 'Your request was recorded. Open the checklist below in your browser, then print or save it as a PDF. It is not sent by email.',
     open: 'Open checklist',
-    trial: 'Try GamePlan free for 7 days',
+    trial: 'Try GamePlan free for 30 days',
     consentError: 'Please confirm the consent required to request the checklist.',
     requestError: 'We could not process your request. Please review the fields and try again.',
-    note: 'No payment required. Analytics is optional and is not required to receive the checklist.',
+    note: 'After your request is accepted, open the checklist here and save or print it. No email is sent. Analytics is optional.',
   } : {
     eyebrow: 'Material gratuito para treinadores',
     title: 'Seu Modelo de Jogo está claro o suficiente para chegar ao campo?',
@@ -70,14 +83,23 @@
     privacy: 'Política de Privacidade',
     submit: 'Receber checklist gratuito',
     submitting: 'Liberando checklist…',
-    unavailable: 'A entrega segura do checklist ainda está em validação. Nenhum dado foi enviado.',
+    unavailable: 'Este Preview não captura leads. Use o site oficial para solicitar o checklist.',
+    previewTitle: 'Conheça o checklist',
+    previewEyebrow: 'Somente visualização',
+    previewText: 'O cadastro de leads está desativado aqui. Você pode visualizar o checklist sem informar dados pessoais. Nenhuma solicitação será registrada.',
+    previewOpen: 'Visualizar checklist',
+    demoConsent: 'Entendo que esta é uma demonstração e que nenhum dado pessoal será enviado ou registrado.',
+    demoSubmit: 'Testar acesso ao checklist',
+    demoSubmitting: 'Preparando demonstração…',
+    demoSuccessTitle: 'Demonstração: checklist pronto',
+    demoSuccessText: 'O fluxo funcionou em modo de demonstração. Nenhum lead foi registrado. Abra o checklist abaixo.',
     successTitle: 'Checklist liberado',
-    successText: 'Sua solicitação foi registrada. Nenhuma conta do GamePlan foi criada.',
+    successText: 'Sua solicitação foi registrada. Abra o checklist abaixo e imprima ou salve em PDF. Ele não é enviado por e-mail.',
     open: 'Abrir checklist',
-    trial: 'Testar o GamePlan por 7 dias',
+    trial: 'Testar o GamePlan por 30 dias',
     consentError: 'Confirme o consentimento necessário para solicitar o checklist.',
     requestError: 'Não foi possível processar sua solicitação. Revise os campos e tente novamente.',
-    note: 'Nenhum pagamento é necessário. Analytics é opcional e não é necessário para receber o checklist.',
+    note: 'Após a solicitação aceita, abra o checklist aqui e salve ou imprima. Não há envio por e-mail. Analytics é opcional.',
   };
 
   const safeErrorTypes = new Set([
@@ -95,6 +117,7 @@
   ]);
 
   const capture = (eventName, properties = {}) => {
+    if (isPreviewSimulation) return; // Demo interactions are not real lead/conversion analytics.
     try {
       if (localStorage.getItem(analyticsConsentKey) !== 'granted') return;
       const safeProperties = {
@@ -150,6 +173,12 @@
           <p id="leadFormNote" class="lead-magnet-note">${copy.note}</p>
           <p id="leadFormStatus" class="lead-form-status" role="status" aria-live="polite"></p>
         </form>
+        <div class="lead-preview" hidden aria-labelledby="leadPreviewTitle">
+          <p class="lead-preview-kicker">${copy.previewEyebrow}</p>
+          <h3 id="leadPreviewTitle">${copy.previewTitle}</h3>
+          <p>${copy.previewText}</p>
+          <a class="btn btn-primary btn-large lead-preview-open" href="${checklistUrl}">${copy.previewOpen}</a>
+        </div>
         <div class="lead-success" hidden tabindex="-1">
           <span class="lead-success-mark" aria-hidden="true">✓</span>
           <h3>${copy.successTitle}</h3>
@@ -167,6 +196,7 @@
 
   const form = section.querySelector('.lead-magnet-form');
   const success = section.querySelector('.lead-success');
+  const preview = section.querySelector('.lead-preview');
   const submit = section.querySelector('.lead-submit');
   const status = section.querySelector('.lead-form-status');
   const open = section.querySelector('.lead-open');
@@ -178,7 +208,9 @@
   };
   const setBusy = (busy) => {
     submit.disabled = busy || !canSubmit;
-    submit.textContent = busy ? copy.submitting : copy.submit;
+    submit.textContent = busy
+      ? (isPreviewSimulation ? copy.demoSubmitting : copy.submitting)
+      : (isPreviewSimulation ? copy.demoSubmit : copy.submit);
     form.setAttribute('aria-busy', String(busy));
   };
   const campaignValue = (key) => {
@@ -188,6 +220,7 @@
   };
   const requestCapture = async (payload) => {
     if (typeof testAdapter === 'function') return testAdapter(payload);
+    if (isPreviewSimulation) return { ok: true, duplicate: false, demonstration: true };
     if (!hasLiveAdapter) throw new Error('integration_unavailable');
 
     const controller = new AbortController();
@@ -267,6 +300,7 @@
     try {
       const result = await requestCapture(payload);
       capture('landing_lead_capture_succeeded', { duplicate: Boolean(result.duplicate) });
+      setBusy(false);
       form.hidden = true;
       success.hidden = false;
       success.focus({ preventScroll: true });
@@ -278,6 +312,15 @@
     }
   });
 
-  if (!canSubmit) statusMessage(copy.unavailable, 'info');
   setBusy(false);
+  if (isPreviewSimulation) {
+    form.querySelector('.lead-consent span').textContent = copy.demoConsent;
+    form.querySelector('#leadFormNote').hidden = true;
+    form.setAttribute('aria-describedby', 'leadFormStatus');
+    success.querySelector('h3').textContent = copy.demoSuccessTitle;
+    success.querySelector('p').textContent = copy.demoSuccessText;
+  } else if (!canSubmit) {
+    form.hidden = true;
+    preview.hidden = false;
+  }
 })();

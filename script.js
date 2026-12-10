@@ -208,7 +208,8 @@
 
   document.querySelectorAll("img").forEach((image) => {
     image.decoding = "async";
-    if (!image.closest(".hero") && !image.closest("#loader")) image.loading = "lazy";
+    if (!image.closest(".hero-editorial") && !image.closest("#loader")) image.loading = "lazy";
+    else image.loading = "eager";
   });
   document.querySelectorAll(".timeline h4").forEach((heading) => {
     const replacement = document.createElement("h3");
@@ -305,7 +306,7 @@
   applyRequestedContentRefinements();
 
   const eventFor = (href) => {
-    if (href.includes("signup?trial=7")) return ["landing_try_platform_clicked", "cta"];
+    if (href.includes("signup?trial=30")) return ["landing_try_platform_clicked", "cta"];
     if (href.includes("/login")) return ["landing_login_clicked", "login"];
     if (href.startsWith("mailto:") || href.includes("wa.me")) return ["landing_contact_clicked", "contact"];
     if (href.endsWith("index.html") || href.endsWith("en.html")) return ["landing_language_selected", "language"];

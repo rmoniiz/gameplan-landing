@@ -147,7 +147,7 @@
 
   const heroActions = document.querySelector('.hero-actions');
   if (heroActions) {
-    heroActions.querySelector('a[href*="signup?trial=7"]')?.remove();
+    heroActions.querySelector('a[href*="signup?trial=30"]')?.remove();
     const demoAction = heroActions.querySelector('a[href="#demo"]');
     if (demoAction) {
       demoAction.textContent = copy.heroDemo;

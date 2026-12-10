@@ -24,6 +24,13 @@ function copyProject() {
   }
 }
 
+// Token público do Paddle.js (client-side token, live_… ou test_…), vindo da variável PADDLE_CLIENT_TOKEN da Vercel.
+function writePaddleConfig() {
+  const token = (process.env.PADDLE_CLIENT_TOKEN || '').trim();
+  if (token && !/^(live|test)_[A-Za-z0-9]+$/.test(token)) throw new Error('PADDLE_CLIENT_TOKEN inválido: use o client-side token (live_… ou test_…), nunca a API key.');
+  writeFileSync(join(DIST, 'paddle-config.js'), `window.GAMEPLAN_PADDLE = { clientToken: ${JSON.stringify(token)} };\n`);
+}
+
 async function downloadTrack() {
   const response = await fetch(TRACK_URL, {
     redirect: 'follow',
@@ -103,6 +110,7 @@ function renderVideo({ video: relativePath, pacing }) {
 }
 
 copyProject();
+writePaddleConfig();
 await downloadTrack();
 for (const video of VIDEO_FILES) renderVideo(video);
 rmSync(TRACK_PATH, { force: true });
